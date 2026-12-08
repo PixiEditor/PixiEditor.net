@@ -1,0 +1,22 @@
+---
+import MiniCard from "@components/MiniCard.astro";
+
+---
+
+<div class="grid grid-cols-2 gap-12">
+    <p>
+        Creative projects often mean working with four or five programs. Every
+        change means exporting, flattening, re-importing and losing something on
+        the way. Meanwhile, many tools are locked behind subscriptions, require
+        an internet connection, or are adding generative AI into workflows where
+        nobody asked for it. <br/><br/>PixiEditor is one editor where raster, vector and
+        animation live side by side in the same document, and where nothing you
+        do has to be permanent.
+    </p>
+    <div class="grid grid-cols-2 grid-rows-2 gap-3">
+        <MiniCard icon="heart-handshake" label="Free & Open Source" text="You can use it, read it, build it and contribute to it."/>
+        <MiniCard icon="bot-off" label="No AI" text="The tools are there to help you make it, not to make it for you."/>
+        <MiniCard icon="cloud-off" label="Works Offline" text="It’s fast, it works fully offline, and your files stay on your machine."/>
+        <MiniCard icon="earth" label="Based in Europe" text="PixiEditor is developed by Pixi Labs, a company based in Poland."/>
+    </div>
+</div>

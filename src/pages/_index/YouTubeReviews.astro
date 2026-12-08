@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets"
+import YouTubeLogo from "@assets/logos/YouTube.svg";
+---
+
+<div class="grid grid-cols-2 gap-3">
+    <div class="rounded-lg bg-neutral-900 flex flex-col justify-between border-1 border-neutral-800">
+        <p class="p-3">
+            This is one of my surprise discoveries of the year. It's probably my tool of 2025, if I was to give awards.
+        </p>
+        <div class="w-full flex justify-between bg-neutral-800 p-3 rounded-b-lg ">
+            <div class="flex gap-2">
+                <Image src={YouTubeLogo} alt="YouTube Logo" class="w-5"/>
+                <p class="text-neutral-300">Gamefromscratch</p>
+            </div>
+            <a class="text-neutral-300">Watch on YouTube →</a>
+        </div>
+    </div>
+
+    <div class="rounded-lg bg-neutral-900 border-1 border-neutral-800">
+        <p class="p-3">
+            This really exceeds my expectations from this app...<br/>I want to say PixiEditor is the Blender of 2D. It's so intuitive and I will definitely use it more often.
+        </p>
+        <div class="w-full flex justify-between bg-neutral-800 p-3 rounded-b-lg">
+            <div class="flex gap-2">
+                <Image src={YouTubeLogo} alt="YouTube Logo" class="w-5"/>
+                <p class="text-neutral-300">Juxtopposed</p>
+            </div>
+            <a class="text-neutral-300">Watch on YouTube →</a>
+        </div>
+    </div>
+</div>

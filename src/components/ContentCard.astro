@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+export interface Props {
+  label: string;
+  text: string;
+  actionText: string,
+  actionLink: string,
+  image: ImageMetadata,
+  color: string,
+  solidBorderColor?: string,
+  solid?: boolean
+}
+
+const data = Astro.props;
+---
+
+<div class="flex flex-col p-5 gap-3 rounded-3xl border-2" class:list={[data.solid ? `bg-${data.color}` : `bg-${data.color}/5`, data.solid ? `border-${data.solidBorderColor}` : `border-${data.color}/30`]}>
+    <Image class="h-[255px] object-cover" src={data.image} alt="Content image representing the label and text below"/> 
+    <h4 class="text-xl">{data.label}</h4> 
+    <p class="text-sm" class:list={[data.solid ? "text-neutral-300" : ""]}>{data.text}</p>
+    <a class="text-sm" class:list={[data.solid ? "text-neutral-300 underline" :`text-${data.color}`]} href={data.actionLink}>{data.actionText}</a>
+</div>

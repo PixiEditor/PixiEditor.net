@@ -1,0 +1,18 @@
+---
+import ContentCard from '@components/ContentCard.astro';
+import type { ContentData } from '@components/ContentData';
+
+export interface Props {
+    contentData: Array<ContentData>
+}
+
+const props = Astro.props;
+---
+
+<div class="grid grid-cols-2 grid-rows-3 gap-3">
+    {
+        props.contentData.map(data => (
+            <ContentCard label={data.label} text={data.text} actionLink={data.actionLink} actionText={data.actionText} image={data.image} color={data.color} solidBorderColor={data.solidBorderColor} solid={data.solid}/>
+        ))
+    }
+</div>

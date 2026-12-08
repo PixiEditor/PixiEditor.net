@@ -1,0 +1,80 @@
+---
+let members = {};
+let contributors = {};
+if (!import.meta.env.DEV) {
+    const contributorsResponse = await fetch(
+        "https://api.github.com/repos/PixiEditor/PixiEditor/contributors",
+        {
+            headers: {
+                Accept: "application/vnd.github+json",
+            },
+        },
+    );
+
+    contributors = contributorsResponse.ok ? await contributorsResponse.json() : null;
+
+    const teamMembersResponse = await fetch(
+        "https://api.github.com/orgs/PixiEditor/members",
+        {
+            headers: {
+                Accept: "application/vnd.github+json",
+            },
+        });
+        
+    members = teamMembersResponse.ok ? await teamMembersResponse.json() : null;
+}
+else{
+    members = [{login: "flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4"}]
+    contributors = [
+        {login: "not_flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4", type: "User"},
+        {login: "not_flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4", type: "User"},
+        {login: "not_flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4", type: "User"},
+        {login: "not_flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4", type: "User"},
+        {login: "not_flabbet", avatar_url: "https://avatars.githubusercontent.com/u/25402427?s=96&v=4", type: "User"},
+    ]
+}
+---
+
+<div class="flex gap-12">
+    <p class="text-wrap max-w-[600px]">
+        PixiEditor started as a learning project. flabbet wanted to learn WPF,
+        so he decided to build something with it, and a pixel art editor seemed
+        like a fun thing to make.<br/><br/>
+        
+        Over the years, contributors from around the
+        world joined in. They fixed bugs, translated the interface, built
+        features, tested releases and shared their art. That learning project
+        grew into a universal 2D graphics editor, and it’s still being developed
+        by the same person who wrote the first line.<br/><br/>
+        
+        In 2025 flabbet, together with axin, founded a company in Poland to financially support the
+        project. The goal was to quit jobs and work on PixiEditor properly.<br/><br/>
+
+        We’re not a huge corporation, and we like it that way.
+    </p>
+    <div class="rounded-xl bg-neutral-900 p-6">
+        <p class="text-neutral-300 mb-3">Project is maintained by</p>
+        <div class="flex flex-wrap gap-2">
+        {
+        members.reverse().map(member => (
+            <a href={member.html_url} class="rounded-full w-[48px] h-[48px] overflow-hidden" target="_blank">
+                <img src={member.avatar_url} alt="Profile picture of contributor" title={member.login}/>
+            </a>
+        ))
+        }
+        </div>
+        <p class="text-neutral-300 mb-3 mt-6">Our amazing contributors</p>
+        <div class="flex flex-wrap gap-2">
+        {
+        contributors.filter(x => x.login !== "flabbet" && x.login != "Equbuxu" && x.login != "CPKreu" && x.type == "User").slice(0, 9).map(contributor => (
+            <a href={contributor.html_url} class="rounded-full w-[48px] h-[48px] overflow-hidden" target="_blank">
+                <img src={contributor.avatar_url} alt="Profile picture of contributor" title={contributor.login}/>
+            </a>
+        ))
+        }
+            <a href="https://github.com/PixiEditor/PixiEditor/contributors" class="rounded-full w-[48px] h-[48px] content-center text-center text-lg overflow-hidden bg-neutral-700 border-neutral-800 border-1" target="_blank">
+                <span>+{contributors.length - 4}</span>
+            </a>
+        </div>
+    </div>
+</div>

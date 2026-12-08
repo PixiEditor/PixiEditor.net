@@ -1,0 +1,17 @@
+---
+import GitHubLogo from "@assets/GitHub.svg";
+import { Image } from "astro:assets";
+import { GetGitHubFormattedStars } from "./StarsFetcher";
+
+const formattedStars = await GetGitHubFormattedStars();
+---
+
+<a
+    href="https://github.com/PixiEditor/PixiEditor"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex items-center gap-2 text-neutral-300 p-3"
+>
+    <Image src={GitHubLogo} alt="GitHub logo" />
+    {formattedStars}
+</a>

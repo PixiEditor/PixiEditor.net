@@ -1,7 +1,9 @@
 ---
-import Layout from '@layouts/Layout.astro';
-import '@styles/global.css';
+import Layout from "@layouts/Layout.astro";
+import "@styles/global.css";
 
+import HeroImage from "./_index/interface.png";
+import { Image } from "astro:assets";
 import OpenCollective from "../components/supportUs/OpenCollective.astro";
 import SteamSupporterPack from "../components/supportUs/SteamSupporterPack.astro";
 import AllTabs from "./_index/AllTabs.astro";
@@ -9,35 +11,114 @@ import SampleImages from "./_index/SampleImages.astro";
 import Roadmap from "./_index/Roadmap.astro";
 import AllReviews from "./_index/reviews/AllReviews.astro";
 import CommunityInfo from "./_index/CommunityInfo.astro";
-import Perks from './_index/Highlights.astro';
-import Highlights from './_index/Highlights.astro';
-import Newsletter from './_index/Newsletter.astro';
-import JsonLdData from './_index/JsonLd';
+import Perks from "./_index/Highlights.astro";
+import Highlights from "./_index/Highlights.astro";
+import Newsletter from "./_index/Newsletter.astro";
+import JsonLdData from "./_index/JsonLd";
+import GitHubCounter from "@components/GitHubCounter.astro";
+import CardGrid from "./CardGrid.astro";
+import { DetailsThatMatterContent, FeaturesContent } from "@components/ContentData";
+import Philosophy from "./_index/Philosophy.astro";
+import Team from "./_index/Team.astro";
+import Stats from "./_index/Stats.astro";
+import YouTubeReviews from "./_index/YouTubeReviews.astro";
 ---
 
 <Layout
     fullTitle="PixiEditor – Free Pixel Editor & 2D Graphics Software"
-    description='PixiEditor is a free and open-source universal 2D graphics editor, powered by innovative Node Graph workflow. Create vectors, edit photos, design graphics, make pixel art and animate - all in one app!'
-    jsonLd={JsonLdData}>
-    <section class="container mx-auto flex flex-col items-center text-center mt-10">
-        <h1 class="text-2xl md:text-[40px] font-bold">
-            Universal 2D Graphics Editor <br>
-            <span class="font-normal">one to rule them all</span></h1>
+    description="PixiEditor is a free and open-source universal 2D graphics editor, powered by innovative Node Graph workflow. Create vectors, edit photos, design graphics, make pixel art and animate - all in one app!"
+    jsonLd={JsonLdData}
+>
+    <section class="container mx-auto flex flex-row items-center p-12">
+        <div class="flex flex-col items-stretch gap-6">
+            <h1 class="text-2xl md:text-5xl font-bold">
+                One editor
+                <br />
+                for all 2D needs
+            </h1>
 
-        <p class="text-lg text-neutral-400 mt-4">
-            Pixel editor, painting tool, vector suite & animation studio
-        </p>
+            <p class="text-xl text-neutral-400 mt-4">
+                Create pixel art, vectors, animations, and illustrations in a
+                fast, extensible editor that is free and open-source
+            </p>
 
-        <a class="px-button-soft text-lg px-6 py-3 mt-6" href="/download">Download now!</a>
+            <div class="flex flex-row justify-start gap-2">
+                <a class="px-button-soft text-lg" href="/download">
+                    Get PixiEditor
+                </a>
+                <GitHubCounter />
+            </div>
+            <span>Available for Windows, macOS, and Linux</span>
+        </div>
+        <div>
+            <Image
+                src={HeroImage}
+                alt="PixiEditor screenshot"
+                class="max-w-full h-auto"
+            />
+        </div>
     </section>
 
-    <section class="container max-w-screen-lg mx-auto">
-        <AllTabs />
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">All of these</span> in one .pixi file
+        </h2>
+        <CardGrid contentData={FeaturesContent} />
     </section>
 
-    <div class="bg-neutral-900 mt-12 py-12">
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Our</span> philosophy
+        </h2>
+        <Philosophy />
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Details</span> that matter
+        </h2>
+        <CardGrid contentData={DetailsThatMatterContent} />
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Small team with</span> a big community
+        </h2>
+        <Team/>
+        <div class="mt-12"/>
+        <Stats />
+        <div class="mt-6"/>
+        <YouTubeReviews/>
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <Newsletter/>
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Grow PixiEditor</span> your way
+        </h2>
+    </section>
+
+
+    <div class="bg-neutral-900 p-12">
         <section class="mx-auto">
-            <h2 class="text-center text-3xl">What <span class="font-bold">can you do</span> in PixiEditor?</h2>
+            <h2 class="text-center text-3xl">
+                What <span class="font-bold">can you do</span> in PixiEditor?
+            </h2>
 
             <SampleImages />
         </section>
@@ -49,26 +130,40 @@ import JsonLdData from './_index/JsonLd';
 
     <div class="bg-neutral-900 mt-8 py-12">
         <section class="container mx-auto">
-            <h2 class="text-center text-3xl">Explore our <span class="font-bold">open roadmap</span></h2>
-            <p class="text-center text-white/60 mt-2 mb-6">PixiEditor roadmap is based on open, community proposals and voting system</p>
+            <h2 class="text-center text-3xl">
+                Explore our <span class="font-bold">open roadmap</span>
+            </h2>
+            <p class="text-center text-white/60 mt-2 mb-6">
+                PixiEditor roadmap is based on open, community proposals and
+                voting system
+            </p>
 
             <div class="max-w-5xl mx-auto gap-5 flex flex-col">
-            <Roadmap />
-            <span class="text-center text-white/60">Roadmap refreshes once a day</span>
-            <Newsletter />
+                <Roadmap />
+                <span class="text-center text-white/60">
+                    Roadmap refreshes once a day
+                </span>
+                <Newsletter />
             </div>
         </section>
     </div>
 
     <section class="container mx-auto py-12 max-w-screen-lg p-12">
-        <h2 class="text-center text-3xl mb-3">Here's what <span class="font-bold">users</span> are saying</h2>
-        <p class="text-center text-sm">*Reviews include PixiEditor 1.0 (pixel art editor)</p>
+        <h2 class="text-center text-3xl mb-3">
+            Here's what <span class="font-bold">users</span> are saying
+        </h2>
+        <p class="text-center text-sm">
+            *Reviews include PixiEditor 1.0 (pixel art editor)
+        </p>
 
         <AllReviews />
     </section>
 
     <section class="py-12 text-center bg-neutral-900">
-        <h2 class="text-center text-3xl">Become a part of the <span class="font-bold">PixiEditor community</span></h2>
+        <h2 class="text-center text-3xl">
+            Become a part of the{" "}
+            <span class="font-bold">PixiEditor community</span>
+        </h2>
 
         <CommunityInfo />
     </section>
@@ -79,5 +174,4 @@ import JsonLdData from './_index/JsonLd';
             <SteamSupporterPack />
         </div>
     </section>
-
 </Layout>

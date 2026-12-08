@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import fetchPixiEditorReviewStats from "./reviews/SteamReviewExtractor";
+import SteamLogo from '@assets/logos/SteamLogo.svg'
+import DownloadIcon from '@assets/icons/Download.svg'
+import GitHub from '@assets/GitHub.svg'
+import { GetGitHubFormattedStars } from "@components/StarsFetcher";
+
+const steamReviewData = import.meta.env.DEV
+    ? { totalReviews: 121, positivePercentage: 91 }
+    : await fetchPixiEditorReviewStats();
+
+ const releasesRequest = await fetch(
+        "https://api.github.com/repos/PixiEditor/PixiEditor/releases",
+        {
+            headers: {
+                Accept: "application/vnd.github+json",
+            },
+        },
+    );
+
+    const releases = releasesRequest.ok ? await releasesRequest.json() : null;
+    let count = 0;
+    releases.forEach(release => {
+        release.assets.forEach(asset => {
+            count += asset.download_count;
+        });
+    });
+
+
+const downloadsData =  import.meta.env.DEV ? 150 : Math.round(count / 1000);
+
+const formattedStars = await GetGitHubFormattedStars();
+---
+
+<div class="grid grid-cols-3 w-full gap-3">
+    <div class="flex bg-neutral-900 justify-center py-4 gap-12 rounded-lg border-1 border-neutral-800">
+        <Image src={SteamLogo} alt="Steam Logo" class="w-[64px] h-[64px] text-neutral-100 opacity-60.5" />
+        <div>
+            <p class="text-neutral-100 text-5xl">{steamReviewData.positivePercentage}%</p>
+            <p class="text-neutral-300">{steamReviewData.totalReviews} reviews</p>
+        </div>
+    </div>
+    <div class="flex bg-neutral-900 justify-center py-4 gap-12 rounded-lg border-1 border-neutral-800">
+        <Image src={DownloadIcon} alt="Downloads icon" class="w-[64px] h-[64px] text-neutral-100" />
+        <div>
+            <p class="text-neutral-100 text-5xl">{downloadsData}k</p>
+            <p class="text-neutral-300">downloads</p>
+        </div>
+    </div>
+    <div class="flex bg-neutral-900 justify-center py-4 gap-12 rounded-lg border-1 border-neutral-800">
+        <Image src={GitHub} alt="GitHub icon" class="w-[64px] h-[64px] text-neutral-100" />
+        <div>
+            <p class="text-neutral-100 text-5xl">{formattedStars}</p>
+            <p class="text-neutral-300">stars on GitHub</p>
+        </div>
+    </div>
+</div>

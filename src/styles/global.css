@@ -68,6 +68,30 @@
     background-color: #FBFF00;
 }
 
+.border-pc-procedural-orange {
+    border-color: #FF7F00;
+}
+
+.border-pc-pixel-blue {
+    border-color: #3C98D8;
+}
+
+.border-pc-raster-green {
+    border-color: #87D33B
+}
+
+.border-pc-vector-purple {
+    border-color: #A500FF;
+}
+
+.border-pc-animation-pink {
+    border-color: #ED385C;
+}
+
+.border-pc-drawing-yellow {
+    border-color: #FBFF00;
+}
+
 .founders-gradient {
     background: linear-gradient(257deg, #832ED7 -0.25%, #9D42F8 23.74%, #DCB8FF 47.75%, #AB56FF 71.75%, #762BC0 95.75%);
     background-clip: text;
