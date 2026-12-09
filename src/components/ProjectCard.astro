@@ -1,0 +1,58 @@
+---
+import GitHubLogo from "@assets/GitHub.svg";
+import { Image } from "astro:assets";
+interface Props {
+    title: string;
+    description: string;
+    link?: string;
+    variant?: "standard" | "lab";
+}
+
+const {
+    title,
+    description,
+    link,
+    variant = "standard"
+} = Astro.props;
+
+const Component = link ? "a" : "div";
+---
+
+<Component
+    href={link}
+    target={link ? "_blank" : undefined}
+    rel={link ? "noopener noreferrer" : undefined}
+    class:list={[
+        "card standard flex flex-col gap-3",
+        variant === "lab" && "dashed hollow",
+        link && "group cursor-pointer"
+    ]}
+>
+    <div class="flex items-start justify-between">
+        <div class="flex items-center gap-2">
+            {link && link.startsWith("https://github.com") && (
+                <Image src={GitHubLogo} alt="GitHub Logo"/>
+            )}
+            <p class="font-bold text-neutral-100">{title}</p>
+        </div>
+
+        {link && (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-5 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-neutral-100"
+                aria-hidden="true"
+            >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+            </svg>
+        )}
+    </div>
+
+    <p>{description}</p>
+</Component>

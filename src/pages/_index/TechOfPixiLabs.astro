@@ -1,0 +1,68 @@
+---
+import ProjectCard from "@components/ProjectCard.astro";
+---
+
+<div class="flex flex-col gap-6">
+    <p>
+        Over the years, we’ve built much of what powers PixiEditor ourselves,
+        and we publish the pieces that are useful on their own. If you’re a
+        developer, you can use them in your own projects.
+    </p>
+
+    <div class="grid grid-cols-2 gap-12">
+        <div class="flex flex-col gap-3">
+            <p class="mb-3 text-neutral-100 font-bold">Available today</p>
+
+            <ProjectCard
+                title="Drawie"
+                description="Drawie talks to your GPU, sets up rendering, and gives PixiEditor a friendlier way to draw. It’s also a standalone platform, so you can use it to build your own app or 2D game for desktop and the browser. The standalone side already works, but it’s still far from complete."
+                link="https://github.com/PixiEditor/Drawie"
+            />
+
+            <ProjectCard
+                title="Color Picker"
+                description="A color picker control that anyone can use in their own projects. For Avalonia and WPF."
+                link="/colorpicker"
+            />
+
+            <ProjectCard
+                title="PixiDocks"
+                description="The flexible, rearrangeable panels you see in PixiEditor. You can drop it into your own Avalonia app."
+                link="https://github.com/PixiEditor/PixiDocks"
+            />
+
+            <ProjectCard
+                title="PixiParser"
+                description="A library for parsing .pixi files. Available on NuGet, so you can integrate PixiEditor documents into your own tools and pipelines."
+                link="https://github.com/PixiEditor/PixiParser"
+            />
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <p class="mb-3 text-neutral-100 font-bold">In the lab</p>
+
+            <ProjectCard
+                title="Vertie"
+                variant="lab"
+                description="A 3D backend for Drawie. It started as a side experiment, and it’s already powering a prototype 3D texturing workspace that lets you paint on a real model. We don’t know yet when, or in what form, it will reach the editor."
+            />
+
+            <ProjectCard
+                title="Arco"
+                variant="lab"
+                description="A renderer we’re building from scratch to eventually replace parts of Skia. The goals are lower memory use, a more capable shader language and a lighter app. We’re approaching it gradually, one piece at a time, so Skia isn’t going anywhere soon."
+            />
+
+            <ProjectCard
+                title="Folklore"
+                variant="lab"
+                description="A custom programming language designed to run PixiEditor’s Node Graph outside the editor. The long-term idea is opening .pixi files directly in a game engine, a browser or a system image viewer. In the best case, we’re talking about 2028."
+            />
+        </div>
+    </div>
+
+    <p class="text-neutral-100">
+        Most of this started with a problem we couldn’t solve with what existed,
+        and a stubborn decision to build it ourselves.
+    </p>
+</div>

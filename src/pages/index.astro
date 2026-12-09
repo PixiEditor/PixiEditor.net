@@ -25,6 +25,9 @@ import YouTubeReviews from "./_index/YouTubeReviews.astro";
 import ExtensionsSection from "./_index/ExtensionsSection.astro";
 import PixiPackSection from "./_index/PixiPackSection.astro";
 import LatestBlogs from "./_index/LatestBlogs.astro";
+import TechOfPixiLabs from "./_index/TechOfPixiLabs.astro";
+import MadeWithPixiEditor from "./_index/MadeWithPixiEditor.astro";
+import { ShowcaseItems } from "@assets/showcase/showcaseItems";
 ---
 
 <Layout
@@ -145,6 +148,7 @@ import LatestBlogs from "./_index/LatestBlogs.astro";
             <span class="text-neutral-400">The tech</span> behind PixiEditor
         </h2>
 
+        <TechOfPixiLabs/>
 
     </section>
 
@@ -166,6 +170,7 @@ import LatestBlogs from "./_index/LatestBlogs.astro";
             <span class="text-neutral-400">Made with</span> PixiEditor
         </h2>
 
+    <MadeWithPixiEditor items={ShowcaseItems}/>
         
     </section>
 

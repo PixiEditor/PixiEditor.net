@@ -105,6 +105,25 @@
     border-radius: var(--radius-2xl);
 }
 
+.card.standard{
+    padding: calc(var(--spacing) * 4);
+}
+
+.card.standard p:nth-child(2)
+{
+    color: var(--color-neutral-300);
+    font-size: var(--text-sm);
+}
+
+.card.hollow
+{
+    background: transparent;
+}
+
+.dashed{
+    border: dashed 2px var(--color-neutral-700);
+}
+
 .chip{
     border-radius: var(--radius-2xl);
     padding: 3px calc(var(--spacing) * 3);

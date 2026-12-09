@@ -1,0 +1,23 @@
+---
+import type { ShowcaseItem } from '@components/ShowcaseItem';
+import Image from 'astro/components/Image.astro';
+
+interface Props {
+    items: ShowcaseItem[]
+}
+
+const data = Astro.props;
+---
+
+<div class="grid grid-rows-2 grid-cols-4 gap-3">
+    {
+        data.items.map(item => (
+            <div class="rounded-lg w-[220px] h-[220px] flex flex-col justify-between items-center card">
+                <Image src={item.image} alt="Artwork" class="object-contain h-full w-full" style={{"image-rendering": "pixelated"}}/>
+                <div class="w-full rounded-b-lg bg-neutral-800 text-center">
+                    <p class="py-1 text-neutral-300">@{item.author}</p>
+                </div>
+            </div>
+        ))
+    }    
+</div>
