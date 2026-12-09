@@ -10,7 +10,7 @@ const steamReviewData = import.meta.env.DEV
     ? { totalReviews: 121, positivePercentage: 91 }
     : await fetchPixiEditorReviewStats();
 
- const releasesRequest = await fetch(
+ const releasesRequest = import.meta.env.DEV ? null : await fetch(
         "https://api.github.com/repos/PixiEditor/PixiEditor/releases",
         {
             headers: {
@@ -19,14 +19,15 @@ const steamReviewData = import.meta.env.DEV
         },
     );
 
-    const releases = releasesRequest.ok ? await releasesRequest.json() : null;
+    const releases = releasesRequest?.ok ? await releasesRequest.json() : null;
     let count = 0;
+    if(releases){
     releases.forEach(release => {
         release.assets.forEach(asset => {
             count += asset.download_count;
         });
     });
-
+}
 
 const downloadsData =  import.meta.env.DEV ? 150 : Math.round(count / 1000);
 

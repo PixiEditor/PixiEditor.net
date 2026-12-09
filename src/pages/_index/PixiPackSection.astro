@@ -1,0 +1,44 @@
+---
+import ItemCard from "@components/ItemCard.astro";
+import SilverPixiPack from "@components/pixiPack/silver.png";
+import GoldPixiPack from "@components/pixiPack/gold.png";
+import DiamondPixiPack from "@components/pixiPack/diamond.png";
+---
+
+<div class="grid grid-cols-2 gap-12">
+    <div class="flex flex-col gap-3">
+        <ItemCard
+            link="/extensions/PixiLabs.Supporter26Tier1"
+            image={SilverPixiPack}
+            title="Silver PixiPack 2026"
+            chipText="Supporters"
+            description="10 brushes, 3 surface workspacesand a limited 2026 Supporter Badge."
+        />
+        <ItemCard
+            link="/extensions/PixiLabs.Supporter26Tier2"
+            image={GoldPixiPack}
+            title="Gold PixiPack 2026"
+            chipText="Supporters"
+            description="Everything in Silver, plus Reusable Animation Workspace and Advanced Pixel Art Extension."
+        />
+        <ItemCard
+            link="/extensions/PixiLabs.Supporter26Tier3"
+            image={DiamondPixiPack}
+            title="Diamond PixiPack 2026"
+            chipText="Supporters"
+            description="Everything in Gold, plus Skybox Texturing, Normal Map and Basic Texturing Extensions."
+        />
+    </div>
+    <div class="flex flex-col gap-8 items-start">
+        <p>
+            We chose to keep the core editor free, always. We don’t hold
+            features back and sell them later. Instead, we build useful extras,
+            like brushes, workspaces and extensions using our Node Graph.<br/><br/> The
+            PixiPack funds another year of development, and as a thank-you you
+            get a few things we think you’ll enjoy.<br/><br/> PixiEditor is funded by the
+            users, and that’s how it stays independent. Thank you for being part
+            of this
+        </p>
+        <a href="/extensions" class="px-button-soft">See PixiPack details</a>
+    </div>
+</div>

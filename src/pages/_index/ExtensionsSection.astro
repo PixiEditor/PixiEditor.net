@@ -1,0 +1,27 @@
+---
+import PaintingIcon from "@assets/icons/pixel_art.svg"
+import NormalMapIcon from "@assets/icons/normal-map.svg"
+import SkyboxIcon from "@assets/icons/skybox.svg"
+import ItemCard from "@components/ItemCard.astro";
+---
+
+<div class="grid grid-cols-2 gap-12">
+    <p class="text-neutral-100">
+        PixiEditor aims to be the go-to tool for any 2D creation, and no small
+        team can cover every workflow alone. That’s why we’re building the
+        Extension Browser, where PixiEditor can be extended by new tools and
+        workflows.
+        <br />
+        <br />
+        Right now, in Phase 1, the browser contains free and paid extensions
+        made by Pixi Labs, which help us test the backend and fund what comes
+        next. In Phase 2, once the SDK is stable, we’ll invite a limited group
+        of developers to publish their own. And in Phase 3, the directory opens
+        up so everyone can publish.
+    </p>
+    <div class="flex flex-col gap-3">
+        <ItemCard link="/extensions/PixiLabs.AdvancedPixelArt" image={PaintingIcon} title="Advanced Pixel Art" chipText="Digital Artists" description="Clean up jagged edges in one stroke and draw perfect dithered patterns."/>
+        <ItemCard link="/extensions/PixiLabs.SkyboxWorkspaces" image={SkyboxIcon} title="Skybox Designer" chipText="Game Dev" description="Design skyboxes with a live spherical preview as you paint. Includes a built-in converter."/>
+        <ItemCard link="/extensions/PixiLabs.NormalMapWorkspace" image={NormalMapIcon} title="Normal Map" chipText="Game Dev" description="Create normal maps and see them shaded in real time. No need to leave the editor."/>
+    </div>
+</div>

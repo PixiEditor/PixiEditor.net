@@ -1,0 +1,31 @@
+---
+import ItemCard from '@components/ItemCard.astro';
+import { getCollection } from 'astro:content';
+import BlogCover from "../../content/blog/assets/defaultBlogCover.png";
+import { getBlogPath } from '@content/contentHelper';
+
+interface Props {
+    count?: number
+}
+
+const data = Astro.props;
+
+const posts = await getCollection("blog");
+---
+
+<div class="flex flex-col gap-6">
+    <p>Every month, flabbet writes about what got built, what went wrong, what’s being tried and what’s coming next. All in plain language, with the occasional detour into what is going on in his head.</p>
+    {
+        posts.sort(function (o1, o2) {
+                        return o2.data.date.getTime() - o1.data.date.getTime();
+                    })
+        .slice(0, data.count ?? 3).map(post => (
+            <ItemCard roundedImg image={post.data.cover?.src ?? BlogCover} title={post.data.title} description={post.data.description ?? ""} link={getBlogPath(post)}/>
+        ))
+    }
+
+    <div class="flex gap-4">
+        <a href="/blog" class="px-button-soft">Read all blogposts</a>
+        <a href="/blog.xml" class="px-button-grey">Subscribe via RSS</a>
+    </div>
+</div>

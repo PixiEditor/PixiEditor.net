@@ -99,6 +99,19 @@
 -webkit-text-fill-color: transparent;
 }
 
+.card{
+    background: var(--color-neutral-900);
+    border: solid 1px var(--color-neutral-800);
+    border-radius: var(--radius-2xl);
+}
+
+.chip{
+    border-radius: var(--radius-2xl);
+    padding: 3px calc(var(--spacing) * 3);
+    border: solid 1px var(--color-neutral-700);
+    color: var(--color-neutral-300);
+}
+
 .stats-table {
   width: 100%;
   border-collapse: separate;

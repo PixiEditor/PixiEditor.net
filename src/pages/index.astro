@@ -22,6 +22,9 @@ import Philosophy from "./_index/Philosophy.astro";
 import Team from "./_index/Team.astro";
 import Stats from "./_index/Stats.astro";
 import YouTubeReviews from "./_index/YouTubeReviews.astro";
+import ExtensionsSection from "./_index/ExtensionsSection.astro";
+import PixiPackSection from "./_index/PixiPackSection.astro";
+import LatestBlogs from "./_index/LatestBlogs.astro";
 ---
 
 <Layout
@@ -111,61 +114,90 @@ import YouTubeReviews from "./_index/YouTubeReviews.astro";
         <h2 class="text-4xl mb-6 font-bold">
             <span class="text-neutral-400">Grow PixiEditor</span> your way
         </h2>
+        <ExtensionsSection/>
     </section>
 
+    <hr class="text-neutral-800" />
 
-    <div class="bg-neutral-900 p-12">
-        <section class="mx-auto">
-            <h2 class="text-center text-3xl">
-                What <span class="font-bold">can you do</span> in PixiEditor?
-            </h2>
-
-            <SampleImages />
-        </section>
-    </div>
-
-    <section class="container mx-auto py-12">
-        <Highlights />
-    </section>
-
-    <div class="bg-neutral-900 mt-8 py-12">
-        <section class="container mx-auto">
-            <h2 class="text-center text-3xl">
-                Explore our <span class="font-bold">open roadmap</span>
-            </h2>
-            <p class="text-center text-white/60 mt-2 mb-6">
-                PixiEditor roadmap is based on open, community proposals and
-                voting system
-            </p>
-
-            <div class="max-w-5xl mx-auto gap-5 flex flex-col">
-                <Roadmap />
-                <span class="text-center text-white/60">
-                    Roadmap refreshes once a day
-                </span>
-                <Newsletter />
-            </div>
-        </section>
-    </div>
-
-    <section class="container mx-auto py-12 max-w-screen-lg p-12">
-        <h2 class="text-center text-3xl mb-3">
-            Here's what <span class="font-bold">users</span> are saying
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Support the project with</span> PixiPack 2026
         </h2>
-        <p class="text-center text-sm">
-            *Reviews include PixiEditor 1.0 (pixel art editor)
-        </p>
-
-        <AllReviews />
+        <PixiPackSection/>
     </section>
 
-    <section class="py-12 text-center bg-neutral-900">
-        <h2 class="text-center text-3xl">
-            Become a part of the{" "}
-            <span class="font-bold">PixiEditor community</span>
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Open code,</span> open roadmap
         </h2>
+
+        Todo: połącz z GH
+        <Roadmap />
+
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">The tech</span> behind PixiEditor
+        </h2>
+
+
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Latest from</span> the dev desk
+        </h2>
+
+        <LatestBlogs/>
+
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Made with</span> PixiEditor
+        </h2>
+
+        
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Start with</span> PixiEditor Essentials
+        </h2>
+
+        
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Become a part of</span> PixiEditor community
+        </h2>
+
 
         <CommunityInfo />
+    </section>
+
+    <hr class="text-neutral-800" />
+
+    <section class="container max-w-screen-lg mx-auto p-12">
+        <h2 class="text-4xl mb-6 font-bold">
+            <span class="text-neutral-400">Frequently Asked Questions</span>
+        </h2>
+
+        
     </section>
 
     <section class="container mx-auto py-12">
