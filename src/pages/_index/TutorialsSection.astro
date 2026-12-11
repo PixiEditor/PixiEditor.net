@@ -1,0 +1,53 @@
+---
+import ProjectCard from "@components/ProjectCard.astro";
+import { Image } from "astro:assets";
+import Essentials1 from "@assets/tutorials/essentials1.png";
+import Essentials2 from "@assets/tutorials/essentials2.png";
+---
+
+<div class="flex flex-col gap-6">
+    <p>PixiEditor can do a lot, and we know that can feel like a lot. Axin is building a set of tutorials called PixiEditor Essentials that take you from “where is everything?” to “I made something”. They’re written to be friendly to beginners, and they’re also useful if you’re coming from another editor.</p>
+    
+    <div class="grid grid-cols-[0.4fr_0.6fr] gap-12">
+        <div class="flex flex-col gap-3">
+            <p class="mb-3 text-neutral-100 font-bold">Watch it on YouTube</p>
+
+            <a href="https://youtu.be/TJcQA1U18zE?si=HXFBg-W5dsez5nDD" target="_blank">
+                <div class="card standard">
+                    <Image src={Essentials1} class="object-contain" alt="PixiEditor Essentials tutorial series thumbnail with cactus and text saying Hello PixiEditor! The UI Walkthrough."/>
+                </div>
+            </a>
+
+            <a href="https://youtu.be/eIQHeOWdrCY?si=5yq1VonBtMRjVoMF" target="_blank">
+                <div class="card standard">
+                    <Image src={Essentials2} class="object-contain" alt="PixiEditor Essentials tutorial series thumbnail with cactus and text saying Create your first Color Palette"/>
+                </div>
+            </a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <p class="mb-3 text-neutral-100 font-bold">Read it in docs</p>
+
+            <ProjectCard
+                title="The UI walkthrough"
+                variant="standard"
+                description="Welcome to PixiEditor! If you haven’t yet, you can download PixiEditor here. On this page, you’ll find all the information about the app’s UI."
+                link="/docs/handbook/essentials/hello-pixieditor/"
+            />
+
+            <ProjectCard
+                title="Working with Colors"
+                variant="standard"
+                description="This page explains how colors work in PixiEditor: how to choose a color, how to get back to colors you’ve used, how to keep sets of colors as palettes, and how to change colors in artwork you’ve already made."
+                link="/docs/handbook/essentials/managing-color/"
+            />
+
+            <ProjectCard
+                title="Layers, Blend Modes and Masking"
+                variant="standard"
+                description="This page covers how to manage layers, how to change the way they combine with each other, and how to hide parts of them with masks."
+                link="/docs/handbook/essentials/layers/"
+            />
+        </div>
+    </div>
+</div>

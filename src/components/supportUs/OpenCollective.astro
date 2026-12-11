@@ -10,6 +10,8 @@ import PlatinumTier from "@assets/icons/donationTiers/platinum.svg";
 
 import { openCollective as links } from "../../assets/links";
 import ContributorsTable from "./ContributorsTable.astro";
+import Image from "astro/components/Image.astro";
+import Lucide from "@components/Lucide.astro";
 ---
 
 <h2 class="text-3xl font-bold text-center">
@@ -23,83 +25,39 @@ import ContributorsTable from "./ContributorsTable.astro";
 <div
     class="grid grid-cols-[auto_auto_auto] grid-rows-[auto_auto] max-lg:grid-cols-1 gap-y-4 mt-12 mx-4 items-center justify-center"
 >
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
         <a class="tier silver" href={links.silver} target="_blank">
-            <p class="font-bold text-xl">
-                $5 <span class="text-xs font-normal">/ month</span>
+            <Image class="tierImage" src={SilverTier} alt="Silver tier badge image"/>
+            <p class="font-bold text-2xl">
+                $5 <span class="text-xl font-normal">/ month</span>
             </p>
         </a>
         <a class="tier gold" href={links.gold} target="_blank">
-            <p class="font-bold text-xl">
-                $10 <span class="text-xs font-normal">/ month</span>
+            <Image class="tierImage" src={GoldTier} alt="Gold tier badge image"/>
+            <p class="font-bold text-2xl">
+                $10 <span class="text-xl font-normal">/ month</span>
             </p>
         </a>
-        <a class="tier platinum" href={links.diamond} target="_blank">
-            <p class="font-bold text-xl">
-                $25 <span class="text-xs font-normal">/ month</span>
+        <a class="tier platinum" href={links.platinum} target="_blank">
+            <Image class="tierImage" src={PlatinumTier} alt="Platinum tier badge image"/>
+            <p class="font-bold text-2xl">
+                $25 <span class="text-xl font-normal">/ month</span>
             </p>
         </a>
-        <a class="tier diamond" href={links.platinum} target="_blank">
-            <p class="font-bold text-xl">
-                $50 <span class="text-xs font-normal">/ month</span>
+        <a class="tier diamond" href={links.diamond} target="_blank">
+            <Image class="tierImage" src={DiamondTier} alt="Diamond tier badge image"/>
+            <p class="font-bold text-2xl">
+                $50 <span class="text-xl font-normal">/ month</span>
+            </p>
+        </a>
+         <a class="tier one-time text-center" href={links.oneTime} target="_blank">
+            <Lucide class="tierImage one-time leading-[75px] text-5xl text-[#15517D]" data="heart-handshake"/>
+            <p class="font-bold">
+                <span class="text-lg font-normal">one time donation</span>
             </p>
         </a>
     </div>
 
-    <p class="uppercase font-bold px-12 mx-auto">or</p>
-
-    <div class="w-48 mx-auto">
-        <div
-            class="bg-neutral-700 focus-within:outline rounded p-2 grid grid-cols-[1fr_auto]"
-        >
-            <input
-                class="bg-transparent placeholder:text-white placeholder:opacity-50 min-w-0 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                type="number"
-                placeholder="Enter amount"
-                id="donate-amount"
-            />
-            <label class="cursor-text" for="donate-amount">$</label>
-        </div>
-        <button
-            class="mt-3 p-3 px-6 bg-neutral-900 font-bold rounded w-full uppercase cursor-pointer hover:bg-neutral-950 transition-colors duration-200"
-            data-donate-button>Donate</button
-        >
-        <script>
-            const amountInput = document.getElementById(
-                "donate-amount",
-            ) as HTMLInputElement;
-            amountInput.addEventListener("change", ceilValue);
-            const donateButtons = document.querySelectorAll(
-                "[data-donate-button]",
-            );
-            donateButtons.forEach((button) => {
-                button.addEventListener("click", donateCustomAmount);
-            });
-            function ceilValue() {
-                if (amountInput.value.length === 0) return;
-                const originalValue = Number(amountInput.value);
-                const newValue = Math.max(Math.floor(originalValue), 1);
-                if (originalValue === newValue) return;
-                amountInput.value = newValue.toString();
-            }
-            function donateCustomAmount() {
-                ceilValue();
-                const amount = Number(amountInput.value);
-                if (Number.isNaN(amount)) return;
-                // TODO: Maybe move this in links.ts if possible
-                const url = `https://opencollective.com/pixieditor/donate?interval=oneTime&amount=${amount}`;
-                window.open(url, "_blank");
-            }
-        </script>
-    </div>
-
-    <p class="text-center max-lg:row-[1]">
-        Choose a tier and contribute monthly
-    </p>
-
-    <p></p>
-
-    <p class="text-center max-lg:row-[4]">Make a one-time donation</p>
 </div>
 {/* <ContributorsTable class="mt-12" /> */}
 
@@ -144,8 +102,16 @@ import ContributorsTable from "./ContributorsTable.astro";
         }
     }
 
+    .tierImage{
+        @apply p-6 rounded-full bg-neutral-900 border-neutral-800 border-1 hover:bg-neutral-950 transition-colors duration-200 gap-1 w-[120px] h-[120px];
+    }
+
+    .tierImage.one-time{
+        @apply p-6 rounded-full bg-[#0A2938] border-[#15517D] border-1 hover:bg-[#15527db0] transition-colors duration-200 gap-1 w-[120px] h-[120px];
+    }
+
     .tier {
-        @apply flex flex-col items-center px-6 py-3 rounded bg-neutral-900 hover:bg-neutral-950 transition-colors duration-200 gap-1;
+        @apply flex flex-col items-center px-6 py-3 gap-1;
 
         &.silver:hover img {
             --tier-color: #{$silver};

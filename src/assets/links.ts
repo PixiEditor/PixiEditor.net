@@ -39,8 +39,9 @@ export const openCollective = {
     page: "https://opencollective.com/PixiEditor",
     silver: "https://opencollective.com/pixieditor/contribute/silver-tier-81980/checkout",
     gold: "https://opencollective.com/pixieditor/contribute/gold-tier-81981/checkout",
-    diamond: "https://opencollective.com/pixieditor/contribute/diamond-tier-81982/checkout",
-    platinum: "https://opencollective.com/pixieditor/contribute/platinum-tier-81983/checkout"
+    platinum: "https://opencollective.com/pixieditor/contribute/diamond-tier-81982/checkout",
+    diamond: "https://opencollective.com/pixieditor/contribute/platinum-tier-81983/checkout",
+    oneTime: "https://opencollective.com/pixieditor/donate?interval=oneTime"
 }
 
 export const discordInvites = {

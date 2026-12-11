@@ -28,6 +28,8 @@ import LatestBlogs from "./_index/LatestBlogs.astro";
 import TechOfPixiLabs from "./_index/TechOfPixiLabs.astro";
 import MadeWithPixiEditor from "./_index/MadeWithPixiEditor.astro";
 import { ShowcaseItems } from "@assets/showcase/showcaseItems";
+import TutorialsSection from "./_index/TutorialsSection.astro";
+import FaqSection from "./_index/FaqSection.astro";
 ---
 
 <Layout
@@ -136,7 +138,6 @@ import { ShowcaseItems } from "@assets/showcase/showcaseItems";
             <span class="text-neutral-400">Open code,</span> open roadmap
         </h2>
 
-        Todo: połącz z GH
         <Roadmap />
 
     </section>
@@ -181,6 +182,7 @@ import { ShowcaseItems } from "@assets/showcase/showcaseItems";
             <span class="text-neutral-400">Start with</span> PixiEditor Essentials
         </h2>
 
+    <TutorialsSection/>
         
     </section>
 
@@ -190,7 +192,6 @@ import { ShowcaseItems } from "@assets/showcase/showcaseItems";
         <h2 class="text-4xl mb-6 font-bold">
             <span class="text-neutral-400">Become a part of</span> PixiEditor community
         </h2>
-
 
         <CommunityInfo />
     </section>
@@ -202,13 +203,13 @@ import { ShowcaseItems } from "@assets/showcase/showcaseItems";
             <span class="text-neutral-400">Frequently Asked Questions</span>
         </h2>
 
+    <FaqSection/>
         
+    <hr class="text-neutral-800" />
+
     </section>
 
     <section class="container mx-auto py-12">
         <OpenCollective />
-        <div class="mx-12 mt-12">
-            <SteamSupporterPack />
-        </div>
     </section>
 </Layout>

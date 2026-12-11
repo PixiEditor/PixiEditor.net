@@ -3,7 +3,7 @@ import GitHubLogo from "@assets/GitHub.svg";
 import { Image } from "astro:assets";
 interface Props {
     title: string;
-    description: string;
+    description?: string;
     link?: string;
     variant?: "standard" | "lab";
 }
@@ -54,5 +54,6 @@ const Component = link ? "a" : "div";
         )}
     </div>
 
-    <p>{description}</p>
+    {description ? 
+    <p>{description}</p> : null } 
 </Component>

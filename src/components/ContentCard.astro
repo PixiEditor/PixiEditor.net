@@ -5,7 +5,8 @@ export interface Props {
   text: string;
   actionText: string,
   actionLink: string,
-  image: ImageMetadata,
+  image?: ImageMetadata,
+  video?: string,
   color: string,
   solidBorderColor?: string,
   solid?: boolean
@@ -14,9 +15,35 @@ export interface Props {
 const data = Astro.props;
 ---
 
-<div class="flex flex-col p-5 gap-3 rounded-3xl border-2" class:list={[data.solid ? `bg-${data.color}` : `bg-${data.color}/5`, data.solid ? `border-${data.solidBorderColor}` : `border-${data.color}/30`]}>
-    <Image class="h-[255px] object-cover" src={data.image} alt="Content image representing the label and text below"/> 
-    <h4 class="text-xl">{data.label}</h4> 
-    <p class="text-sm" class:list={[data.solid ? "text-neutral-300" : ""]}>{data.text}</p>
+<div class="flex flex-col justify-between p-5 gap-3 rounded-3xl border-2 max-w-[458px]" class:list={[data.solid ? `bg-${data.color}` : `bg-${data.color}/5`, data.solid ? `border-${data.solidBorderColor}` : `border-${data.color}/30`]}>
+    { data.video ? <video class="hover-video rounded-xl h-[220px] object-cover" loop preload="metadata" src={data.video} playsinline muted/> : <Image class="h-[220px] object-cover rounded-xl" src={data.image!} alt="Content image representing the label and text below"/> }
+    <div>
+      <h4 class="text-xl font-semibold">{data.label}</h4> 
+      <p class="text-sm" class:list={[data.solid ? "text-neutral-300" : ""]}>{data.text}</p>
+  </div>
     <a class="text-sm" class:list={[data.solid ? "text-neutral-300 underline" :`text-${data.color}`]} href={data.actionLink}>{data.actionText}</a>
 </div>
+
+<script>
+ function initHoverVideos() {
+    const videos = document.querySelectorAll<HTMLVideoElement>("video.hover-video");
+
+    videos.forEach((video) => {
+      if (video.dataset.hoverBound === "true") return;
+      video.dataset.hoverBound = "true";
+
+      video.addEventListener("mouseenter", () => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+
+      video.addEventListener("mouseleave", () => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    });
+  }
+
+document.addEventListener("astro:page-load", initHoverVideos);
+  initHoverVideos();
+</script>
