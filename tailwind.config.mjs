@@ -22,7 +22,8 @@ export default {
 				'pc-animation-pink': '#ED385C',
 				'pc-drawing-yellow': '#FBFF00',
 				'discord-blurple': '#5865F2',
-				'neutral-910': 'oklch(0.170 0 0)'
+				'neutral-910': 'oklch(0.170 0 0)',
+				"pc-accent2": "#5FAD65"
 			},
 			typography: ({ theme }) => ({
 				pixi: {

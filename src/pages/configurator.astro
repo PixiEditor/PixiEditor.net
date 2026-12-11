@@ -1,0 +1,40 @@
+---
+import Lucide from "@components/Lucide.astro";
+import PixiPerfectIcon from "@components/PixiPerfectIcon.astro";
+import Layout from "@layouts/Layout.astro";
+---
+
+<Layout title="Download Free Pixel Editor & 2D Graphics Software">
+    <section>
+        <div class="grid grid-cols-[2fr_1fr]">
+            <div class="bg-[#1a1a1a]">
+                <div class="bg-[#252525] max-w-[1500px] rounded-xl aspect-[928/645] m-12">
+                    <div class="rounded-t-xl bg-[#2d2d30] h-[38px] flex justify-between py-1 px-3 leading-[30px] text-2xl">
+                        <div></div>
+                        <div class="flex flex-row gap-1">
+                            <div class="bg-[#252525] w-[86px] h-full rounded-sm text-center text-pc-accent2">
+                                <PixiPerfectIcon data="play"/>
+                            </div>
+                            <PixiPerfectIcon data="timeline"/>
+                            <PixiPerfectIcon data="nodes"/>
+                        </div>
+                        <div>
+                            <Lucide data="circle-user"/>
+                        </div>
+                    </div>
+                    <div class="h-[20px]">
+                        <div class="inline-block">
+                        <div class="px-4 py-1 bg-pc-pixired rounded-t-md">
+                            <span>first.pixi</span>
+                        </div>
+                        </div>
+                        <div class="bg-pc-pixired h-[1px]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-[#111] p-6 text-neutral-100 text-xl">
+                <h2>Extend PixiEditor to your needs</h2>
+            </div>
+        </div>
+    </section>
+</Layout>
