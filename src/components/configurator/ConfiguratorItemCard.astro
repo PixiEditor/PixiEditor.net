@@ -1,0 +1,126 @@
+---
+import type { Extension } from "./Extension";
+
+interface Props {
+    id: string;
+    title: string;
+    price: number;
+    bundleDiscount: number;
+    extensionPageLink: string;
+    items: Extension[];
+    tabClass?: string | undefined;
+}
+
+const data = Astro.props;
+const titleLessFeatures = data.items.filter(x => !x.title);
+const titleFullFeatures = data.items.filter(x => x.title);
+---
+
+<div class="grid grid-rows-[28px_1fr_20px] gap-1 bg-neutral-800 rounded-sm">
+    <div
+        class="flex items-center justify-between rounded-t-sm px-2 py-1 text-sm"
+        class:list={data.tabClass}
+    >
+        <div class="flex gap-2 items-center">
+            <label
+                for={`item-${data.id}`}
+                class="flex items-center gap-2 cursor-pointer"
+            >
+            <span class="checkbox-wrapper">
+                <input id={`item-${data.id}`} type="checkbox" />
+                <span class="checkmark"></span>
+            </span>
+            {data.title}
+            </label>
+        </div>
+        <span
+            class="price-element shrink-0 text-sm text-neutral-300"
+            data-price-pln={data.price}
+        >
+            <span>Loading...</span>
+        </span>
+    </div>
+    <div class="flex flex-col">
+    {
+        <div class="grid grid-rows-1 m-1 gap-1 grid-flow-col-dense" class:list={[`grid-cols-${titleLessFeatures.length}`]}>
+            {titleLessFeatures.map((ext) => (
+                <div class="flex gap-2 h-[64px] bg-neutral-900 p-2 rounded-sm border-1 border-neutral-700 items-center text-sm">
+                    <img src={ext.image} class="h-[40px] m-auto" alt="Extension logo" />
+                </div>
+            ))}
+        </div>
+    }
+        <div class="grid m-1 gap-1" class:list={[titleFullFeatures.length === 3 ? 'grid-cols-3' : (titleFullFeatures.length > 1 ? 'grid-cols-2' : 'grid-cols-1')]}>
+            {data.items.filter(x => x.title).map((ext) => (
+                <div class="flex gap-2 h-[64px] bg-neutral-900 p-2 rounded-sm border-1 border-neutral-700 items-center text-sm">
+                    <img src={ext.image} class="h-[40px]" alt="Extension logo" />
+                    <span class="mx-auto">{ext.title}</span>
+                </div>
+            ))}
+        </div>
+    </div>
+    <div class="flex items-center justify-end px-2 pb-1 text-xs">
+        <a href={data.extensionPageLink}>Read more</a>
+    </div>
+</div>
+
+<style lang="scss">
+  .checkbox-wrapper {
+    position: relative;
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    .checkmark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.65);
+        transition: background 150ms ease, border-color 150ms ease;
+
+        &::before {
+            content: "+";
+            font-size: 20px;
+            font-weight: 300;
+            line-height: 1;
+        }
+    }
+
+    input:checked + .checkmark {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+
+        &::before {
+            content: "✓";
+            font-size: 14px;
+            font-weight: 400;
+        }
+    }
+
+    input:focus-visible + .checkmark {
+        outline: 2px solid rgba(255, 255, 255, 0.6);
+        outline-offset: 2px;
+    }
+
+    &:hover .checkmark {
+        background: rgba(255, 255, 255, 0.15);
+    }
+}
+</style>

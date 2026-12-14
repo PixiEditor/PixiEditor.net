@@ -1,0 +1,31 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.4 3.6C4.40589 3.6 3.6 4.40589 3.6 5.4V30.6C3.6 31.5941 4.40589 32.4 5.4 32.4H30.6C31.5941 32.4 32.4 31.5941 32.4 30.6V5.4C32.4 4.40589 31.5941 3.6 30.6 3.6H5.4ZM0 5.4C0 2.41766 2.41766 0 5.4 0H30.6C33.5823 0 36 2.41766 36 5.4V30.6C36 33.5823 33.5823 36 30.6 36H5.4C2.41766 36 0 33.5823 0 30.6V5.4Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path d="M3.6 19.8H7.2V23.4H3.6V19.8Z" fill="white"/>
+<path d="M3.6 12.6H7.2V16.2H3.6V12.6Z" fill="white"/>
+<path d="M3.6 5.4H7.2V9H3.6V5.4Z" fill="white"/>
+<path d="M3.6 27H7.2V30.6H3.6V27Z" fill="white"/>
+<path d="M7.2 27H10.8V30.6H9H7.2V27Z" fill="white"/>
+<path d="M7.2 30.6H10.8V32.4H7.2V30.6Z" fill="white"/>
+<path d="M7.2 12.6H10.8V16.2H7.2V12.6Z" fill="white"/>
+<path d="M7.2 3.6H10.8V5.4H7.2V3.6Z" fill="white"/>
+<path d="M7.2 16.2H10.8V19.8H7.2V16.2Z" fill="white"/>
+<path d="M10.8 27H14.4V30.6H10.8V27Z" fill="white"/>
+<path d="M10.8 5.4H14.4V9H10.8V5.4Z" fill="white"/>
+<path d="M10.8 12.6H14.4V16.2H10.8V12.6Z" fill="white"/>
+<path d="M7.2 9H10.8V12.6H7.2V9Z" fill="white"/>
+<path d="M7.2 23.4H10.8V27H7.2V23.4Z" fill="white"/>
+<path d="M14.4 16.2H18V19.8H14.4V16.2Z" fill="white"/>
+<path d="M18 19.8H21.6V23.4H18V19.8Z" fill="white"/>
+<path d="M14.4 23.4H18V27H14.4V23.4Z" fill="white"/>
+<path d="M14.4 30.6H18V32.4H14.4V30.6Z" fill="white"/>
+<path d="M18 27H21.6V30.6H18V27Z" fill="white"/>
+<path d="M25.2 12.6H28.8V16.2H25.2V12.6Z" fill="white"/>
+<path d="M25.2 19.8H28.8V23.4H25.2V19.8Z" fill="white"/>
+<path d="M25.2 27H28.8V30.6H25.2V27Z" fill="white"/>
+<path d="M14.4 9H18V12.6H14.4V9Z" fill="white"/>
+<path d="M18 12.6H21.6V16.2H18V12.6Z" fill="white"/>
+<path d="M14.4 3.6H18V5.4H14.4V3.6Z" fill="white"/>
+<path d="M18 5.4H21.6V9H18V5.4Z" fill="white"/>
+<path d="M25.2 5.4H28.8V9H25.2V5.4Z" fill="white"/>
+<path d="M10.8 19.8H14.4V23.4H10.8V19.8Z" fill="white"/>
+</svg>

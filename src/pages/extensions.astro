@@ -33,9 +33,9 @@ const allExtensions = extensions.filter(
         !highlightedIds.has(extension.data.Id),
 );
 
-const getBundlePrice = (item) => {
+export const getBundlePrice = (item, extensionsMap) => {
     const itemsPrice = item.IncludedExtensions.reduce((total, bundleItem) => {
-        const extension = extensionsById.get(bundleItem);
+        const extension = extensionsMap.get(bundleItem);
 
         return total + (extension?.data.Price ?? 0);
     }, 0);
@@ -111,6 +111,7 @@ const getBundlePrice = (item) => {
                                                 class="price-element text-sm"
                                                 data-price-pln={getBundlePrice(
                                                     item.extension.data,
+                                                    extensionsById,
                                                 )}
                                             >
                                                 <span>
