@@ -33,7 +33,7 @@ const allExtensions = extensions.filter(
         !highlightedIds.has(extension.data.Id),
 );
 
-export const getBundlePrice = (item, extensionsMap) => {
+const getBundlePrice = (item, extensionsMap) => {
     const itemsPrice = item.IncludedExtensions.reduce((total, bundleItem) => {
         const extension = extensionsMap.get(bundleItem);
 

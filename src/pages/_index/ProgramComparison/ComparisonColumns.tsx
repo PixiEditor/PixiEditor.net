@@ -1,7 +1,7 @@
 import type { Comparison, Editor } from "../ProgramComparison"
 import type { LucideIconName } from "@components/LucideMeta";
 import type { JSXElement } from "solid-js";
-import { SolidLucide } from "@components/SolidLucide";
+import SolidLucide from "@components/SolidLucide";
 import { Quality } from "../ProgramComparison";
 import { rowClass } from "./ComparisonHelper";
 import type { GetImageResult } from "astro";

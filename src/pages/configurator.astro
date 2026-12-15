@@ -1,179 +1,26 @@
 ---
-import ConfiguratorItemCard from "@components/configurator/ConfiguratorItemCard.astro";
-import Lucide from "@components/Lucide.astro";
-import PixiPerfectIcon from "@components/PixiPerfectIcon.astro";
 import Layout from "@layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import type { Extension } from "@components/configurator/Extension";
-import { getBundlePrice } from "./extensions.astro";
-import { ExtensionDisplayMap } from "@components/configurator/ConfiguratorContents";
+import ConfiguratorWidget from "@components/configurator/ConfiguratorWidget";
+import { getDownloadAssets } from "@assets/links";
+
+import { getImage } from "astro:assets";
+
+import Microsoft from "@assets/logos/MicrosoftStoreLogoGrey.svg";
+import Apple from "@assets/logos/AppleLogo.svg";
+
+const microsoftLogoResult = await getImage({ src: Microsoft, width: 40, height: 40 });
+const appleLogoResult = await getImage({ src: Apple, width: 40, height: 40 });
+
+const microsoftLogo = { src: microsoftLogoResult.src, width: 40, height: 40 };
+const appleLogo = { src: appleLogoResult.src, width: 40, height: 40 };
 
 const extensions = await getCollection("extensions");
-
-const toolExtensions = [
-    "PixiLabs.AdvancedPixelArt",
-    "PixiEditor.SprayTool",
-    "PixiEditor.TokenBeam",
-];
-
-const workspaceExtensions = [
-    "PixiLabs.SkyboxWorkspaces",
-    "PixiLabs.BasicTexturingWorkspaces",
-    "PixiLabs.NormalMapWorkspace",
-];
-
-const extensionsById = new Map(
-    extensions.map((extension) => [extension.data.Id, extension]),
-);
-
-const displayData = ExtensionDisplayMap;
-
-const pixiPacks = extensions.filter((x) =>
-    x.data.Id.startsWith("PixiLabs.Supporter26Tier"),
-);
-const bundles = extensions.filter((x) => x.data.IsBundle);
-const tools = extensions
-    .filter((x) => toolExtensions.includes(x.data.Id))
-    .toSorted((a, b) => (b.data.Price ?? 0) - (a.data.Price ?? 0));
-const workspaces = extensions
-    .filter((x) => workspaceExtensions.includes(x.data.Id))
-    .toSorted((a, b) => (b.data.Price ?? 0) - (a.data.Price ?? 0));
-
-function extensionIdsToExtensionData(
-    packId: string,
-    ids: string[] | undefined,
-) {
-    if (!ids) return [];
-
-    const extras = displayData.get(packId);
-    if (extras) {
-        return extras.features;
-    }
-
-    return [];
-}
-
-function getTabClass(packId: string)
-{
-    const extras = displayData.get(packId);
-    if (extras) {
-        return extras.tabBackgroundClass ?? "bg-neutral-700";
-    }
-
-    return "bg-neutral-700"
-}
-
+const downloadAssets = await getDownloadAssets();
 ---
 
 <Layout title="Download Free Pixel Editor & 2D Graphics Software">
     <section>
-        <div class="grid grid-cols-[2fr_1fr]">
-            <div class="bg-[#1a1a1a]">
-                <div class="bg-[#252525] max-w-[1500px] rounded-xl aspect-[928/645] m-12">
-                    <div class="rounded-t-xl bg-[#2d2d30] h-[38px] flex justify-between py-1 px-3 leading-[30px] text-2xl">
-                        <div></div>
-                        <div class="flex flex-row gap-1">
-                            <div class="bg-[#252525] w-[86px] h-full rounded-sm text-center text-pc-accent2">
-                                <PixiPerfectIcon data="play" />
-                            </div>
-                            <PixiPerfectIcon data="timeline" />
-                            <PixiPerfectIcon data="nodes" />
-                        </div>
-                        <div>
-                            <Lucide data="circle-user" />
-                        </div>
-                    </div>
-                    <div class="h-[20px]">
-                        <div class="inline-block">
-                            <div class="px-4 py-1 bg-pc-pixired rounded-t-md">
-                                <span>first.pixi</span>
-                            </div>
-                        </div>
-                        <div class="bg-pc-pixired h-[1px]"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-[#111] p-6 text-neutral-100 text-xl">
-                <h2>Extend PixiEditor to your needs</h2>
-                <hr />
-                <div class="flex flex-col gap-3 my-3">
-                    Pixi Pack 2026
-                    {pixiPacks.map((pack) => (
-                        <ConfiguratorItemCard
-                            id={pack.data.Id}
-                            title={pack.data.Name}
-                            price={pack.data.Price ?? 0}
-                            bundleDiscount={pack.data.PercentageDiscount ?? 0}
-                            tabClass={getTabClass(pack.data.Id)}
-                            extensionPageLink=""
-                            items={extensionIdsToExtensionData(
-                                pack.data.Id,
-                                pack.data.IncludedExtensions,
-                            ).filter(x => !x.title?.endsWith("PixiPack 26"))}
-                        />
-                    ))}
-                    <hr />
-                    Bundles
-                    {bundles.map((pack) => (
-                        <ConfiguratorItemCard
-                            id={pack.data.Id}
-                            title={pack.data.Name}
-                            price={getBundlePrice(pack.data, extensionsById)}
-                            tabClass={getTabClass(pack.data.Id)}
-                            bundleDiscount={pack.data.PercentageDiscount ?? 0}
-                            extensionPageLink=""
-                            items={extensionIdsToExtensionData(
-                                pack.data.Id,
-                                pack.data.IncludedExtensions,
-                            )}
-                        />
-                    ))}
-                    <hr />
-                    Tools
-                    <div class="flex flex-wrap gap-3">
-                    {tools.map((pack) => (
-                        <div class:list={[extensionIdsToExtensionData(pack.data.Id, pack.data.IncludedExtensions).length > 1 ? "w-full" : "flex-1"]}>
-                            <ConfiguratorItemCard
-                                id={pack.data.Id}
-                                title={pack.data.Name}
-                                price={pack.data.Price ?? 0}
-                                tabClass={getTabClass(pack.data.Id)}
-                                bundleDiscount={pack.data.PercentageDiscount ?? 0}
-                                extensionPageLink=""
-                                items={extensionIdsToExtensionData(
-                                    pack.data.Id,
-                                    pack.data.IncludedExtensions,
-                                )}
-                            />
-                        </div>
-                    ))}
-                    </div>
-                    <hr />
-                    Workspaces
-                    {workspaces.map((pack) => (
-                        <div>
-                            <ConfiguratorItemCard
-                                id={pack.data.Id}
-                                title={pack.data.Name}
-                                price={pack.data.Price ?? 0}
-                                tabClass={getTabClass(pack.data.Id)}
-                                bundleDiscount={pack.data.PercentageDiscount ?? 0}
-                                extensionPageLink=""
-                                items={extensionIdsToExtensionData(
-                                    pack.data.Id,
-                                    pack.data.IncludedExtensions,
-                                )}
-                            />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
+           <ConfiguratorWidget client:load extensions={extensions} downloadAssets={downloadAssets} microsoftLogo={microsoftLogo} appleLogo={appleLogo}/>
     </section>
 </Layout>
-
-<script>
-    import { updatePrices } from "../utils/price-updater";
-
-    await updatePrices();
-</script>

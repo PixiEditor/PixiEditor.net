@@ -1,9 +1,9 @@
 import { createSignal } from "solid-js";
 import { PlatformName } from "./PlatformName";
-import { SolidLucide } from "@components/SolidLucide";
+import  SolidLucide from "@components/SolidLucide";
 import type { GetImageResult } from "astro";
 
-export function Dropdown(props: { selected: string, options: string[], onSelect: (option: string) => void, microsoftLogo: GetImageResult, appleLogo: GetImageResult, linuxLogo: GetImageResult }) {
+export function Dropdown(props: { selected: string, options: string[], onSelect: (option: string) => void, microsoftLogo: GetImageResult, appleLogo: GetImageResult, linuxLogo: GetImageResult, bottomAnchor: boolean}) {
   const [isOpen, setIsOpen] = createSignal(false);
 
   return (
@@ -15,7 +15,7 @@ export function Dropdown(props: { selected: string, options: string[], onSelect:
             linuxLogo={props.linuxLogo} />} <SolidLucide data="chevron-down" class="inline align-middle" />
       </button>
       {isOpen() && (
-        <ul class="absolute top-full left-1/2 z-10 list-none m-0 w-56 rounded bg-neutral-700 -translate-x-1/2 overflow-hidden mt-1">
+        <ul class={`absolute left-1/2 z-10 list-none m-0 w-56 rounded bg-neutral-700 -translate-x-1/2 overflow-hidden mt-1 ${props.bottomAnchor ? 'bottom-full' : 'top-full'}`}>
           {props.options.map((option) => (
               (option !== "-" && option !== "--") &&
               <li
