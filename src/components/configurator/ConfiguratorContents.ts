@@ -19,6 +19,14 @@ import SilverPixiBadge from "@components/pixiPack/silver.png"
 import GoldPixiBadge from "@components/pixiPack/gold.png"
 import DiamondPixiBadge from "@components/pixiPack/diamond.png"
 
+import BrushesFeature from "@assets/configurator/features/brushes.png";
+import SketchFeature from "@assets/configurator/features/sketch.png";
+import MapFeature from "@assets/configurator/features/map.png";
+import WoodFeature from "@assets/configurator/features/wood.png";
+
+import MushyPencil from "@assets/configurator/mushys/mushy-pencil.png";
+import MushyPirate from "@assets/configurator/mushys/mushy-pirate.png";
+
 export interface ExtensionDisplayData {
     tabBackgroundClass?: string | undefined,
     features: Extension[]
@@ -28,8 +36,41 @@ export const ExtensionDisplayMap = new Map<string, ExtensionDisplayData>([
     ["PixiLabs.Supporter26Tier1", {
         tabBackgroundClass: "bg-gradient-to-r from-[#646363] to-[#292828]",
         features: [
-            { image: Brushes.src, title: "10 Unique Brushes" },
-            { image: Paper.src, title: "Paper, Brown Paper and Wood Surfaces" },
+            { 
+                image: Brushes.src, 
+                title: "10 Unique Brushes",
+                tabs: [
+                 {
+                    title: "Brushes",
+                    contentHtml: `<img src='${BrushesFeature.src}' alt='An image displaying 10 brushes with various patterns'/>`,
+                    mushySays: "These brushes were build using the Node Graph and you can modify them any way you want. I often use the Dense Graphite to make my sketches.",
+                    mushyImg: MushyPencil.src
+                 }   
+                ],
+            },
+            { 
+                image: Paper.src, 
+                title: "Paper, Brown Paper and Wood Surfaces",
+                tabs: [
+                 {
+                    title: "paper",
+                    contentHtml: `<img src='${SketchFeature.src}' alt='An image displaying paper-like surface with a bird'/>`,
+                    mushySays: "Each time you open the paper workspace it is as if you turned a page of your sketch book.",
+                    mushyImg: MushyPencil.src
+                 },
+                 {
+                    title: "brown_paper",
+                    contentHtml: `<img src='${MapFeature.src}' alt='An image displaying a pirate map on brown paper'/>`,
+                    mushySays: "Hey, you, deckman! Create a treasure map in PixiEditor so that we can prank the other sailors.",
+                    mushyImg: MushyPirate.src
+                 },
+                 {
+                    title: "wood",
+                    contentHtml: `<img src='${WoodFeature.src}' alt='An image displaying two flowers on wood-like surface'/>`,
+                    mushySays: "With the wood sufrace there is no more need to go to the garage and look for wood pieces."
+                 }   
+                ],
+            },
             { image: SilverPixiBadge.src, title: "Limited 2026 Supporter Badge" },
             { image: Support.src, title: "Support PixiEditor Development" },
         ]
@@ -42,7 +83,16 @@ export const ExtensionDisplayMap = new Map<string, ExtensionDisplayData>([
             { image: GoldPixiBadge.src },
             { image: Support.src },
             { image: PixelArtTools.src, title: "Advanced Pixel Art Tools" },
-            { image: Reusable.src, title: "Reusable Animation Workspace" },
+            { 
+                image: Reusable.src, 
+                title: "Reusable Animation Workspace",
+                tabs: [
+                    {
+                        title: "reusable_animation",
+                        mushySays: "Now watch closely want happens if you run too much in your life.. Don’t say I didn’t warn you."
+                    }
+                ]
+             },
         ]
     }],
     ["PixiLabs.Supporter26Tier3", {

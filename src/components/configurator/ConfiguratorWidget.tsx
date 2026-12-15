@@ -91,7 +91,7 @@ function getTabClass(packId: string) {
     return (
         <>
             <div class="grid grid-cols-[2fr_1fr]">
-                <PixiEditorMock />
+                <PixiEditorMock selectedFeature={selectedFeature()}/>
                 <div class="bg-[#111] p-6 text-neutral-100 text-xl">
                     <h2>Extend PixiEditor to your needs</h2>
                     <hr />

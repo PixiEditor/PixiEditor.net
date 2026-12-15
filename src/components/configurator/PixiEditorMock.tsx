@@ -3,9 +3,22 @@ import PixiPerfectIcon from "@components/PixiPerfectIconSolid.tsx";
 
 import ToolSet from "@assets/configurator/mock/ToolSet.svg";
 import Picker from "@assets/configurator/mock/picker.png";
-import MushyPixel from "@assets/configurator/mock/mushy-pixel.png";
+import MushyPixel from "@assets/configurator/mushys/mushy-pixel.png";
+import type { Extension, TabData } from "./Extension";
+import { createEffect, createSignal } from "solid-js";
 
-export default function PixiEditorMock() {
+interface Props{
+    selectedFeature: Extension | null
+}
+
+const [selectedTab, setSelectedTab] = createSignal<TabData | null>(null);
+
+export default function PixiEditorMock(props: Props) {
+
+     createEffect(() => {
+        const tabs = props.selectedFeature?.tabs;
+        setSelectedTab(tabs?.[0] ?? null);
+    });
 
     return (
         <div class="bg-[#1a1a1a]">
@@ -24,10 +37,19 @@ export default function PixiEditorMock() {
                     </div>
                 </div>
                 <div class="h-[20px]">
-                    <div class="inline-block">
-                        <div class="px-4 py-1 bg-pc-pixired rounded-t-md">
-                            <span>first.pixi</span>
-                        </div>
+                    <div class="flex flex-row gap-1">
+                        {
+                            props.selectedFeature?.tabs ?
+                            props.selectedFeature.tabs.map(tab => (
+                                <div onclick={() => setSelectedTab(tab)} class="px-4 py-1 bg-pc-pixired rounded-t-md">
+                                    <span>{tab.title}.pixi</span>
+                                </div>
+                            ))
+                            :
+                            <div class="px-4 py-1 bg-pc-pixired rounded-t-md">
+                                <span>first.pixi</span>
+                            </div>
+                        }
                     </div>
                     <div class="bg-pc-pixired h-[1px]"></div>
                 </div>
@@ -37,7 +59,11 @@ export default function PixiEditorMock() {
                             <img src={ToolSet.src} alt="Toolset panel" />
                         </div>
                         <div class="items-center justify-center mx-8 mt-8 mr-8 mb-8 flex bg-[repeating-conic-gradient(#292929_0%_25%,#313131_0%_50%)] bg-[length:24px_24px]">
-                            <p class="text-2xl">Select an extension to preview it here</p>
+                            {
+                                selectedTab()
+                                ? <div innerHTML={selectedTab()!.contentHtml}/>
+                                : <p class="text-2xl">Select an extension to preview it here</p>
+                            }
                         </div>
                         <div class="flex flex-col justify-start items-center mt-6 gap-3 border-l-1 border-neutral-700">
                             <img src={Picker.src} alt="Color Picker" />
@@ -75,7 +101,7 @@ export default function PixiEditorMock() {
                     </div>
                     <div class="flex flex-row items-start mb-8">
                         <img
-                            src={MushyPixel.src}
+                            src={selectedTab()?.mushyImg ?? MushyPixel.src}
                             class="h-[86px] w-[86px]"
                             style={{ "image-rendering": "pixelated" }}
                             alt="Pixel mushroom called Mushy"
@@ -83,9 +109,7 @@ export default function PixiEditorMock() {
                         <div class="py-3 px-4 border-1 border-neutral-600 rounded-3xl text-wrap max-w-[60%]">
                             <p class="text-sm font-light opacity-60">Mushy Says</p>
                             <p>
-                                PixiEditor is entirely free, however, you can customize it with some extras with the panel to the right. To just
-                                download the app, there is a red button in the bottom
-                                right corner.
+                                {selectedTab()?.mushySays ?? "PixiEditor is entirely free, however, you can customize it with some extras with the panel to the right. To just download the app, there is a red button in the bottom right corner."}
                             </p>
                         </div>
                     </div>
