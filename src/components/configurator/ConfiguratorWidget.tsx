@@ -91,7 +91,7 @@ function getTabClass(packId: string) {
     return (
         <>
             <div class="grid grid-cols-[2fr_1fr]">
-                <PixiEditorMock selectedFeature={selectedFeature()}/>
+                <PixiEditorMock selectedFeature={selectedFeature()} />
                 <div class="bg-[#111] p-6 text-neutral-100 text-xl">
                     <h2>Extend PixiEditor to your needs</h2>
                     <hr />
@@ -121,6 +121,7 @@ function getTabClass(packId: string) {
                         {bundles.map((pack) => (
                             <ConfiguratorItemCard
                                 id={pack.data.Id}
+                                onFeatureSelect={handleFeatureSelect}
                                 title={pack.data.Name}
                                 price={getBundlePrice(
                                     pack.data,
@@ -142,17 +143,11 @@ function getTabClass(packId: string) {
                         <div class="flex flex-wrap gap-3">
                             {tools.map((pack) => (
                                 <div
-                                    class:list={[
-                                        extensionIdsToExtensionData(
-                                            pack.data.Id,
-                                            pack.data.IncludedExtensions,
-                                        ).length > 1
-                                            ? "w-full"
-                                            : "flex-1",
-                                    ]}
+                                    class={extensionIdsToExtensionData(pack.data.Id, pack.data.IncludedExtensions).length > 1 ? "w-full" : "flex-1"}
                                 >
                                     <ConfiguratorItemCard
                                         id={pack.data.Id}
+                                        onFeatureSelect={handleFeatureSelect}
                                         title={pack.data.Name}
                                         price={pack.data.Price ?? 0}
                                         tabClass={getTabClass(pack.data.Id)}
@@ -174,6 +169,7 @@ function getTabClass(packId: string) {
                             <div>
                                 <ConfiguratorItemCard
                                     id={pack.data.Id}
+                                    onFeatureSelect={handleFeatureSelect}
                                     title={pack.data.Name}
                                     price={pack.data.Price ?? 0}
                                     tabClass={getTabClass(pack.data.Id)}

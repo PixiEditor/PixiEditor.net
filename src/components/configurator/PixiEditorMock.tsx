@@ -6,6 +6,7 @@ import Picker from "@assets/configurator/mock/picker.png";
 import MushyPixel from "@assets/configurator/mushys/mushy-pixel.png";
 import type { Extension, TabData } from "./Extension";
 import { createEffect, createSignal } from "solid-js";
+import "./PixiEditorMock.scss";
 
 interface Props{
     selectedFeature: Extension | null
@@ -22,7 +23,7 @@ export default function PixiEditorMock(props: Props) {
 
     return (
         <div class="bg-[#1a1a1a]">
-            <div class="bg-[#252525] max-w-[1500px] rounded-xl aspect-[928/645] m-12 drop-shadow-black drop-shadow-sm border-1 border-neutral-700">
+            <div class="bg-[#252525] max-w-[1500px] rounded-xl aspect-[928/645] m-12 drop-shadow-black drop-shadow-sm border-1 border-neutral-700 sticky top-[130px]">
                 <div class="rounded-t-xl bg-[#2d2d30] h-[38px] flex justify-between py-1 px-3 leading-[30px] text-2xl">
                     <div></div>
                     <div class="flex flex-row gap-1">
@@ -61,7 +62,7 @@ export default function PixiEditorMock(props: Props) {
                         <div class="items-center justify-center mx-8 mt-8 mr-8 mb-8 flex bg-[repeating-conic-gradient(#292929_0%_25%,#313131_0%_50%)] bg-[length:24px_24px]">
                             {
                                 selectedTab()
-                                ? <div innerHTML={selectedTab()!.contentHtml}/>
+                                ? <div class="max-w-[870px]" innerHTML={selectedTab()!.contentHtml}/>
                                 : <p class="text-2xl">Select an extension to preview it here</p>
                             }
                         </div>
@@ -115,5 +116,6 @@ export default function PixiEditorMock(props: Props) {
                     </div>
                 </div>
             </div>
-        </div>);
+        </div>
+    );
 }

@@ -43,34 +43,25 @@ export default function ConfiguratorItemCard(props: Props) {
                 </span>
             </div>
 
-            <div class="flex flex-col">
+            <div class="flex flex-col p-1 gap-1">
                 {titleLessFeatures.length > 0 && (
-                    <div
-                        class="grid grid-rows-1 m-1 gap-1 grid-flow-col-dense"
-                        style={{
-                            "grid-template-columns": `repeat(${titleLessFeatures.length}, minmax(0, 1fr))`
-                        }}
-                    >
-                        {titleLessFeatures.map(ext => (
-                            <div class="flex gap-2 h-[64px] bg-neutral-900 p-2 rounded-sm border border-neutral-700 items-center text-sm">
-                                <img
-                                    src={ext.image}
-                                    class="h-[40px] m-auto"
-                                    alt="Extension logo"
-                                />
-                            </div>
-                        ))}
-                    </div>
+                    <FeatureCard
+                        items={titleLessFeatures}
+                        onFeatureSelect={props.onFeatureSelect} 
+                        gridClass="grid grid-rows-1 gap-1 grid-flow-col-dense"
+                        gridCols="repeat(${titleLessFeatures.length}, minmax(0, 1fr))"
+                        />
                 )}
 
                 <FeatureCard
                     items={titleFullFeatures}
                     onFeatureSelect={props.onFeatureSelect}
+                    gridClass={`grid grid-cols-${titleFullFeatures.length === 3 ? "3" : "2"} gap-1`}
                 />
             </div>
 
-            <div class="flex items-center justify-end px-2 pb-1 text-xs">
-                <a href={props.extensionPageLink}>Read more</a>
+            <div class="flex items-center justify-end px-2 pb-2">
+                <a href={props.extensionPageLink} class="text-neutral-300 text-xs font-[400]">Read more</a>
             </div>
         </div>
     );
