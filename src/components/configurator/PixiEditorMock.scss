@@ -1,0 +1,106 @@
+.arbitrary-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arbitrary-container img,video {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.feature-pulse {
+    animation: feature-pulse 850ms ease-out;
+}
+
+@keyframes feature-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 75, 75, 0);
+        transform: scale(1);
+    }
+
+    25% {
+        box-shadow: 0 0 0 5px rgba(255, 75, 75, 0.35);
+        transform: scale(1.04);
+    }
+
+    60% {
+        box-shadow: 0 0 0 2px rgba(255, 75, 75, 0.15);
+        transform: scale(1);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 75, 75, 0);
+        transform: scale(1);
+    }
+}
+
+.output-pulse {
+    animation: output-pulse 700ms ease-out;
+}
+
+@keyframes output-pulse {
+    0% {
+        background-color: #252525;
+        box-shadow: inset 0 0 0 1px rgba(255, 75, 75, 0);
+    }
+
+    35% {
+        background-color: #593333;
+        box-shadow: inset 0 0 0 1px rgba(255, 100, 100, 0.65);
+    }
+
+    100% {
+        background-color: #252525;
+        box-shadow: inset 0 0 0 1px rgba(255, 75, 75, 0);
+    }
+}
+
+.mushy-squish {
+    transform-origin: bottom center;
+    animation: mushy-squish 420ms ease-in-out infinite;
+}
+
+@keyframes mushy-squish {
+    0%, 100% {
+        transform: scale(1, 1) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.08, 0.88) rotate(-3deg);
+    }
+
+    50% {
+        transform: scale(0.94, 1.08) rotate(2deg);
+    }
+
+    75% {
+        transform: scale(1.04, 0.96) rotate(-1deg);
+    }
+}
+
+.mushy-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: mushy-blink 700ms steps(2, start) infinite;
+}
+
+@keyframes mushy-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mushy-squish,
+    .mushy-cursor {
+        animation: none;
+    }
+}

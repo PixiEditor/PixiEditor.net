@@ -1,0 +1,20 @@
+<svg width="252" height="30" viewBox="0 0 252 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="16" width="28" height="29.1534" rx="2.4" fill="white">
+        <animate attributeName="fill" values="white;#FF6B6B;#8E7CFF;#FFB347;#55C7A5;#F06CCB;white" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <rect x="54.3999" width="28" height="29.1534" rx="2.4" fill="#1BAAB8">
+        <animate attributeName="fill" values="#1BAAB8;#FFD93D;#FF6B9D;#5B8DEF;#B5D96C;#9B6BFF;#1BAAB8" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <rect x="92.7998" width="28" height="29.1534" rx="2.4" fill="#007268">
+        <animate attributeName="fill" values="#007268;#6C5CE7;#00B894;#E17055;#0984E3;#D63031;#007268" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <rect x="131.2" width="28" height="29.1534" rx="2.4" fill="#FFBD00">
+        <animate attributeName="fill" values="#FFBD00;#00CEC9;#FD79A8;#A29BFE;#E84393;#74B9FF;#FFBD00" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <rect x="169.6" width="28" height="29.1534" rx="2.4" fill="#E9A200">
+        <animate attributeName="fill" values="#E9A200;#E056FD;#55EFC4;#FAB1A0;#6C5CE7;#FDCB6E;#E9A200" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <rect x="208" width="28" height="29.1534" rx="2.4" fill="#D62700">
+        <animate attributeName="fill" values="#D62700;#0984E3;#FDCB6E;#00B894;#FF7675;#A29BFE;#D62700" dur="6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+</svg>

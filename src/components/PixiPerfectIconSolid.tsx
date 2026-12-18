@@ -10,5 +10,5 @@ interface Props {
 
 export default function PixiPerfectIconSolid(props: Props)
 {
-    return (<span class:list={["pixiperfect-icon", props.className]} aria-label={props.data} aria-hidden={!props.ariaRelevant} role="img">{iconToUnicode[props.data]}</span>);
+    return (<span class={`pixiperfect-icon ${props.class}`} aria-label={props.data} aria-hidden={!props.ariaRelevant} role="img">{iconToUnicode[props.data]}</span>);
 }
