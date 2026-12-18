@@ -39,7 +39,7 @@ import TiledFeature from "@assets/configurator/features/tiled.png"
 import InfiniteFeature from "@assets/configurator/features/infinite.png"
 import BoxTexture from "@assets/configurator/features/box-texture.png"
 
-import Palette from "@assets/configurator/mock/palette.svg";
+import PaletteFeature from "@assets/configurator/features/palette.png";
 
 import SkyboxCubemapOrange from "@assets/configurator/features/skybox-cubemap-orange.png";
 import SkyboxEquiOrange from "@assets/configurator/features/skybox-equi-orange.png";
@@ -466,10 +466,13 @@ const tokenBeamFeature: Extension = {
         {
             outputs: [
                 {
-                    title: "",
-                    mushySays: "This tool will affect your plalette, so take a look at the top right corner!"
+                    title: "token_beam",
+                    mushySays: "This extension will affect your plalette, so take a look at the top right corner!",
+                    contentHtml: imageHtml(PaletteFeature.src, 'Mushy with nice gradient colors'),
+                    enableBg: true
                 }
             ],
+            mushyImg: PaletteFeature.src,
             topLeftElement: `<svg xmlns="http://www.w3.org/2000/svg" width="252" height="30" fill="none" viewBox="0 0 252 30"><rect width="28" height="29.153" x="16" fill="#fff" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="white;#FF6B6B;#8E7CFF;#FFB347;#55C7A5;#F06CCB;white"/></rect><rect width="28" height="29.153" x="54.4" fill="#1baab8" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="#1BAAB8;#FFD93D;#FF6B9D;#5B8DEF;#B5D96C;#9B6BFF;#1BAAB8"/></rect><rect width="28" height="29.153" x="92.8" fill="#007268" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="#007268;#6C5CE7;#00B894;#E17055;#0984E3;#D63031;#007268"/></rect><rect width="28" height="29.153" x="131.2" fill="#ffbd00" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="#FFBD00;#00CEC9;#FD79A8;#A29BFE;#E84393;#74B9FF;#FFBD00"/></rect><rect width="28" height="29.153" x="169.6" fill="#e9a200" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="#E9A200;#E056FD;#55EFC4;#FAB1A0;#6C5CE7;#FDCB6E;#E9A200"/></rect><rect width="28" height="29.153" x="208" fill="#d62700" rx="2.4"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" values="#D62700;#0984E3;#FDCB6E;#00B894;#FF7675;#A29BFE;#D62700"/></rect></svg>`
         }
     ]
